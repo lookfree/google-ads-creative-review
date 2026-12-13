@@ -1,0 +1,118 @@
+{
+  "name": "Find batches of Google ads by first shown date and format",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "ac35449a-94db-4efc-aff2-240432ccd1aa",
+      "name": "Run once",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "f24b2292-a99c-43c2-aecd-32aece90bbc1",
+      "name": "Fetch up to 40 Google ads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        100
+      ],
+      "alwaysOutputData": true,
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/actors/adscope-data~google-ads-transparency-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.10"
+            },
+            {
+              "name": "timeout",
+              "value": "180"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"queries\": [\n    \"AR13309761427309854721\"\n  ],\n  \"region\": \"anywhere\",\n  \"adFormat\": \"ALL\",\n  \"maxAdsPerQuery\": 40,\n  \"includeDetails\": false,\n  \"monitor\": false\n}",
+        "options": {
+          "timeout": 205000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "2db42b59-3a5a-4f2c-8fcb-53f766055361",
+      "name": "Group by advertiser, UTC day and format",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const groups = new Map();\nconst seen = new Set();\nfor (const item of $input.all()) {\n  const rows = Array.isArray(item.json) ? item.json : [item.json];\n  for (const ad of rows) {\n    if (!ad || !Object.keys(ad).length) continue;\n    if (!ad.creativeId || !ad.advertiserId || !ad.adUrl || !ad.format) throw new Error(\"Missing ad fields. Check the Actor output before reporting.\");\n    const id = ad.advertiserId + \"/\" + ad.creativeId;\n    if (seen.has(id)) continue;\n    seen.add(id);\n    const time = ad.firstShown ? Date.parse(ad.firstShown) : NaN;\n    const date = Number.isFinite(time) ? new Date(time).toISOString().slice(0,10) : \"Unknown\";\n    const key = [ad.advertiserId, date, ad.format].join(\"|\");\n    if (!groups.has(key)) groups.set(key, {advertiser:ad.advertiserName, advertiserId:ad.advertiserId, firstShownUTC:date, format:ad.format, creativeCount:0, sourceLinks:[]});\n    const group = groups.get(key);\n    group.creativeCount++;\n    group.sourceLinks.push(ad.adUrl);\n  }\n}\nif (!groups.size) return [{json:{creativeCount:0, note:\"No ads returned. Check the run log, advertiser ID, filters and spend cap.\"}}];\nreturn [...groups.values()].sort((a,b)=>b.creativeCount-a.creativeCount || b.firstShownUTC.localeCompare(a.firstShownUTC)).map(json=>({json}));"
+      }
+    },
+    {
+      "id": "8da91519-b140-4184-85a6-795378fbf11a",
+      "name": "Quick start",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -250
+      ],
+      "parameters": {
+        "width": 840,
+        "height": 265,
+        "content": "## Review competitor creatives in a single batch\n1. Open the HTTP Request node and choose a Header Auth credential. Set its name to `Authorization` and its value to `Bearer <your Apify API token>`. Store the token only in n8n Credentials.\n2. Replace the example Notion advertiser ID in the JSON body with the ID from Google's Ads Transparency Center.\n3. Run once. Inspect the largest group in the last node and open its source links.\n\nThe [AdScope Data Actor](https://apify.com/adscope-data/google-ads-transparency-scraper/pricing) charges per event. This one-off example requests up to 40 ads with a $0.10 event cap. It doesn't schedule future runs or send messages."
+      }
+    }
+  ],
+  "connections": {
+    "Run once": {
+      "main": [
+        [
+          {
+            "node": "Fetch up to 40 Google ads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch up to 40 Google ads": {
+      "main": [
+        [
+          {
+            "node": "Group by advertiser, UTC day and format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
