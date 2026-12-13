@@ -2,11 +2,11 @@
 
 Which competitor ads should you open first? This offline viewer groups ads by advertiser, UTC date first shown and format. Open a group to compare the original creatives in Google's Ads Transparency Center.
 
-**[Download the viewer](https://github.com/lookfree/google-ads-creative-review/raw/refs/heads/main/creative-review.html)** · [Inspect the 40 sample rows](notion-ads-2026-12-03.csv) · [Try a live advertiser on Apify](https://apify.com/adscope-data/google-ads-transparency-scraper/examples/find-competitor-google-ads-by-first-shown-date-and-format)
+**[Download the viewer and examples (ZIP)](https://github.com/lookfree/google-ads-creative-review/archive/refs/heads/main.zip)** · [Inspect the 40 sample rows](notion-ads-2026-12-03.csv) · [Try a live advertiser on Apify](https://apify.com/adscope-data/google-ads-transparency-scraper/examples/find-competitor-google-ads-by-first-shown-date-and-format)
 
 ## Try it offline
 
-1. Save `creative-review.html` and open it in a browser. If you see the source, use **Download raw file** on the [file page](creative-review.html).
+1. Download and unzip the archive above. Open `creative-review.html` in a browser. It includes all 40 sample ads, so you can start without importing a file.
 2. Choose **Video**. Of 19 videos in the sample, 12 were first shown on December 1, 2026. Click a numbered link to check the corresponding ad online.
 3. Compare the opening shot, the offer and the call to action. Use **Print / save PDF** to share the filtered report with a client.
 
@@ -45,7 +45,7 @@ We build the [Google Ads Transparency Scraper & Daily Ad Monitor](https://apify.
 
 ## Optional n8n workflow
 
-[Download the workflow JSON](https://github.com/lookfree/google-ads-creative-review/raw/refs/heads/main/n8n-google-ads-review.json) and use [Import from File](https://docs.n8n.io/workflows/export-import/) in n8n. This workflow makes a live Apify request when manually executed. It has no schedule.
+In n8n, choose [Import from File](https://docs.n8n.io/workflows/export-import/) and select `n8n-google-ads-review.json` from the unzipped [example pack](https://github.com/lookfree/google-ads-creative-review/archive/refs/heads/main.zip). This workflow makes a live Apify request when manually executed. It has no schedule.
 
 1. Open **Fetch up to 40 Google ads**. In n8n Credentials, create a Header Auth credential with name `Authorization` and value `Bearer YOUR_APIFY_TOKEN`. Select it in the node. Keep the token out of the workflow file, source control and screenshots.
 2. Set the advertiser ID in the JSON body. Check `maxTotalChargeUsd` in the query parameters before running. The supplied value is `0.10`.
