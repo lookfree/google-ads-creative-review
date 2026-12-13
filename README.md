@@ -1,13 +1,13 @@
 # Google Ads creative review
 
-Which competitor ads should you open first? This offline viewer groups ads by advertiser, UTC date first shown and format. Open a group to compare the original creatives in Google's Ads Transparency Center.
+Which competitor ads first appeared this week? Filter a Google Ads Transparency Center export by first shown date, then open the original ads and print a report for one client at a time.
 
 **[Download the viewer and examples (ZIP)](https://github.com/lookfree/google-ads-creative-review/archive/refs/heads/main.zip)** · [Inspect the 40 sample rows](notion-ads-2026-12-03.csv) · [Try a live advertiser on Apify](https://apify.com/adscope-data/google-ads-transparency-scraper/examples/find-competitor-google-ads-by-first-shown-date-and-format)
 
 ## Try it offline
 
 1. Download and unzip the archive above. Open `creative-review.html` in a browser. It includes all 40 sample ads, so you can start without importing a file.
-2. Choose **Video**. Of 19 videos in the sample, 12 were first shown on December 1, 2026. Click a numbered link to check the corresponding ad online.
+2. Choose **Latest 7 days in export**. All 40 ads were last seen on December 3, 2026. Only 12 first appeared between November 27 and December 3 UTC. All 12 were videos. Click a numbered link to check the original ad online.
 3. Compare the opening shot, the offer and the call to action. Use **Print / save PDF** to share the filtered report with a client.
 
 The viewer includes a historical sample of 40 distinct Notion Labs creatives collected on December 3, 2026. The largest three of 17 groups account for 22 creatives.
@@ -19,6 +19,14 @@ The viewer includes a historical sample of 40 distinct Notion Labs creatives col
 | Aug 26, 2026 | Image | 4 | Which elements stay consistent across layouts? |
 
 The snapshot covers a single page of results. Dates reflect Google's observations. They cannot establish spend, targeting, performance or the exact launch date of a campaign. Individual source links can change.
+
+## Prepare a weekly client report
+
+Choose an advertiser and set **First shown from** and **Through**. Both dates are included in UTC. The seven-day shortcut ends on the latest `lastShown` date for the selected advertiser in the file, which can be earlier than today. Check the dates above the totals before sharing.
+
+Switching advertisers keeps the dates and format fixed for a like-for-like review. Select **All dates** to clear the dates or click the shortcut again to use the new advertiser’s latest week. Loading a new file resets the filters.
+
+**Print / save PDF** includes all matching groups for the selected advertiser. The heading carries the advertiser ID, format and period. Check the import warnings before sharing. A zero count means no matching records in this export. The sample or your run may cover only part of an advertiser’s history.
 
 ## Bring your own CSV or JSON
 
@@ -41,7 +49,7 @@ We build the [Google Ads Transparency Scraper & Daily Ad Monitor](https://apify.
 
 1. Open the [40-ad example](https://apify.com/adscope-data/google-ads-transparency-scraper/examples/find-competitor-google-ads-by-first-shown-date-and-format). Find a competitor in [Google's Ads Transparency Center](https://adstransparency.google.com/) and copy the `AR…` identifier from the advertiser page URL.
 2. Replace the example advertiser ID. Check the **$0.10 event cap** before running. The example requests up to 40 ads, with extra details and monitoring off.
-3. Export the one-time results as CSV or JSON. Open them in the viewer. For ads first seen in a particular week, filter your export by `firstShown`. The Actor's date range also includes older ads shown during that week.
+3. Export the one-time results as CSV or JSON. Open them in the viewer. Set the first shown dates in the viewer to find the week’s new creatives. The Actor's date range also includes older ads shown during that week.
 
 ## Optional n8n workflow
 

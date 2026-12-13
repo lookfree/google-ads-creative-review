@@ -13,6 +13,14 @@ dialog::backdrop{background:rgba(10,29,28,.52)}
 textarea{width:100%;border:1px solid #afc7c1;border-radius:7px;padding:14px;resize:vertical;font-size:14px;margin:14px 0}
 #parse-error{color:#963317}#apply{background:#123337;color:white}
 @media print{.stats{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:8px}.stats>div+div{padding-left:10px}.big{font-size:19px}.mix{gap:6px;font-size:10px}.mix b{font-size:14px}td,th{font-size:10px;letter-spacing:0;padding:5px 3px}.links{min-width:90px;max-width:148px;gap:4px 8px}.track{display:none}body{font-size:12px}h1{font-size:28px}h2{font-size:16px}.panel{padding:8px}.sub,footer,small{font-size:11px}}
+.dates{margin:16px 0 12px;padding:12px 14px;background:#f2f7f4;border-radius:8px}
+.dates label{display:flex;align-items:center;gap:8px;color:#294d45;font-weight:550}
+.dates input{min-width:0;max-width:100%;padding:7px 9px;background:white;color:#153633;border:1px solid #b9ccc3;border-radius:6px;font:14px system-ui}
+#week{background:#145e53;border-color:#145e53;color:white}
+#clear{color:#145e53;background:none;border-color:transparent}
+#account{overflow-wrap:anywhere}#range-error{color:#94301c;font-weight:600}
+#print:disabled{cursor:not-allowed;opacity:.5}
+@media(max-width:610px){.dates label{justify-content:space-between;width:100%}.dates input{width:56%}.dates{padding:10px}.panel select{max-width:100%}.panel label{min-width:0}.panel .actions{max-width:100%}}
 </style>
 <header><nav><strong class="logo"><i></i>AdScope Data</strong>
 <button id="paste">Paste data</button><button id="upload">Open CSV or JSON</button><input type="file" id="file" accept=".csv,.json" hidden>
@@ -38,6 +46,13 @@ textarea{width:100%;border:1px solid #afc7c1;border-radius:7px;padding:14px;resi
 <div class="line"><h2>Review by first shown date</h2><div class="actions">
 <label>Advertiser <select id="brand"></select></label>
 <label>Format <select id="format"><option value="">All formats</option><option>Video</option><option>Text</option><option>Image</option></select></label></div></div>
+<div class="actions dates">
+<label>First shown from <input id="start" type="date" min="0001-01-01" max="9999-12-31"></label>
+<label>Through <input id="end" type="date" min="0001-01-01" max="9999-12-31"></label>
+<button id="week" title="Seven days ending on this advertiser’s latest last-shown date">Latest 7 days in export</button>
+<button id="clear">All dates</button>
+</div>
+<div id="range-error" role="alert"></div>
 <p id="insight" class="sub"></p>
 <div class="scroll"><table><thead><tr><th>First shown · UTC</th><th>Format</th><th>Creatives</th><th>Last seen in group</th><th>Open original ads ↗</th></tr></thead><tbody id="body"></tbody></table></div>
 <div class="line pager"><span id="page" class="muted"></span><div class="actions"><button id="prev">Previous</button><button id="next">Next</button></div></div>
@@ -72,6 +87,8 @@ function utc(v){
  if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}/.test(v))return '';
  let str=v.trim().replace(' UTC','Z').replace(' ','T');
  if(str.length>10&&!/(Z|[+-]\d\d:?\d\d)$/i.test(str))str+='Z';
+ const day=str.slice(0,10),calendar=new Date(day+'T00:00:00Z');
+ if(isNaN(calendar)||calendar.toISOString().slice(0,10)!==day)return '';
  const d=new Date(str);
  return isNaN(d)?'':d.toISOString().slice(0,10)
 }
@@ -95,18 +112,24 @@ const names={video:'Video',image:'Image',text:'Text'};
 let model,groups=[],offset=0;const perPage=12;
 function use(rows,isSample){
  const m=normalize(rows);model=m;
- show('source',isSample?'Historical sample · 03 Dec 2026':'Local export · '+m.ads.length+' distinct creative'+(m.ads.length===1?'':'s'));
+ show('source',isSample?'Historical sample · 03 Dec 2026':'Local export');
  el('reset').hidden=isSample;
  const brands=new Map(m.ads.map(a=>[a.id,a.name]));
  el('brand').replaceChildren();
  for(const [k,v] of brands)el('brand').add(new Option(brands.size>1?v+' · '+k:v,k));
  el('brand').disabled=brands.size===1;
- el('format').value='';
+ el('format').value=el('start').value=el('end').value='';
  show('message',[m.skipped?'Invalid rows excluded · '+m.skipped:'',m.duplicates?'Duplicate rows merged · '+m.duplicates:''].filter(Boolean).join(' '));
  report()
 }
 function report(){
- const id=el('brand').value,fmt=el('format').value.toLowerCase(),all=model.ads.filter(a=>a.id===id),ads=all.filter(a=>!fmt||a.fmt===fmt);
+ const id=el('brand').value,fmt=el('format').value.toLowerCase(),all=model.ads.filter(a=>a.id===id);
+ const start=el('start').value,end=el('end').value;
+ const invalid=[el('start'),el('end')].some(input=>input.validity&&!input.validity.valid)||Boolean(start&&end&&start>end);
+ const period=invalid?'Invalid date range':start||end?'First shown '+(start?'from '+start+' ':'')+(end?'through '+end+' ':'')+'UTC':'All dates';
+ el('print').disabled=invalid;
+ show('range-error',invalid?'Choose valid dates in chronological order.':'');
+ const ads=invalid?[]:all.filter(a=>(!fmt||a.fmt===fmt)&&(!start||a.first>=start)&&(!end||a.first<=end));
  const by=new Map(),mix={video:0,text:0,image:0};
  for(const a of ads){
  const key=a.first+a.fmt;mix[a.fmt]++;
@@ -115,8 +138,8 @@ function report(){
  }
  groups=[...by.values()].sort((a,b)=>b.links.length-a.links.length||b.first.localeCompare(a.first)||a.fmt.localeCompare(b.fmt));
  offset=0;
- show('account',all[0].name+'   /   '+id+'   /   '+(names[fmt]||'All formats'));
- show('total',ads.length);show('caption',groups.length+' date and format group'+(groups.length===1?'':'s'));
+ show('account',all[0].name+'   /   '+id+'   /   '+(names[fmt]||'All formats')+'   /   '+period);
+ show('total',invalid?'—':ads.length);show('caption',groups.length+' date and format group'+(groups.length===1?'':'s'));
  el('mix').replaceChildren();el('bar').replaceChildren();
  for(const [key,n] of Object.entries(mix)){
  if(!n)continue;const entry=add(el('mix'),'span');add(entry,'b',n+' ');add(entry,'span',names[key],'muted');
@@ -124,7 +147,7 @@ function report(){
  }
  const top=groups[0];show('peak',top?top.links.length+' '+names[top.fmt].toLowerCase()+' ad'+(top.links.length===1?'':'s'):'—');
  show('date',top?'First shown on '+top.first:'No matching ads');
- show('insight',!top?'Switch to another format.':top.links.length>1?'Start with the largest group. Compare the '+(top.fmt==='video'?'opening shots':'headlines')+' and offers across its '+top.links.length+' creatives.':'Open an original ad to review its message.');
+ show('insight',invalid?'':!top?'No matches in this export. Try another format or date range.':top.links.length>1?'Start with the largest group. Compare the '+(top.fmt==='video'?'opening shots':'headlines')+' and offers across its '+top.links.length+' creatives.':'Open an original ad to review its message.');
  render()
 }
 function render(printAll=false){
@@ -144,6 +167,17 @@ function render(printAll=false){
  show('page',groups.length?'Groups '+(offset+1)+'–'+Math.min(offset+perPage,groups.length)+' of '+groups.length:'0 groups');
  el('prev').disabled=!offset;el('next').disabled=offset+perPage>=groups.length
 }
+el('start').oninput=el('end').oninput=el('start').onchange=el('end').onchange=report;
+el('week').onclick=()=>{
+ const id=el('brand').value;
+ const end=model.ads.reduce((latest,a)=>a.id===id&&a.last>latest?a.last:latest,'');
+ const start=new Date(end+'T00:00:00Z');
+ start.setUTCDate(start.getUTCDate()-6);
+ el('start').value=start.toISOString().slice(0,10);
+ el('end').value=end;
+ report()
+};
+el('clear').onclick=()=>{el('start').value=el('end').value='';report()};
 el('brand').onchange=report;el('format').onchange=report;
 el('prev').onclick=()=>{offset-=perPage;render()};el('next').onclick=()=>{offset+=perPage;render()};
 el('print').onclick=()=>window.print();

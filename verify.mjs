@@ -21,9 +21,10 @@ class Element {
 const elements = new Map([...html.matchAll(/ id="([\w-]+)"/g)].map(([, id]) => [id, new Element()]));
 const get = id => elements.get(id);
 get('sample').textContent = JSON.stringify(sample);
+const printEvents = {};
 const viewer = runInNewContext(browserCode + '\n;({parseCSV, normalize, loadRecords, reportGroups: () => groups})', {
   document: { getElementById: get, createElement: () => new Element() },
-  window: {}, Option: class { constructor(text, value) { this.text = text; this.value = value; } }
+  window: printEvents, Option: class { constructor(text, value) { this.text = text; this.value = value; } }
 }, { timeout: 2000 });
 const csv = read('notion-ads-2026-12-03.csv');
 const rows = JSON.parse(JSON.stringify(viewer.parseCSV(csv)));
@@ -83,3 +84,68 @@ for (const g of viewer.reportGroups()) {
 }
 console.log('Passed: 40 unique creatives, 17 groups, 12 videos first shown on 2026-12-01 UTC.');
 console.log('Offline checks only. The n8n grouping code and HTTP settings were checked without a live API run.');
+
+// A client report must never count creatives belonging to a different advertiser.
+const other = {...rows[0], advertiserId:'AR999', advertiserName:'Second account',
+  adUrl:rows[0].adUrl.replace(rows[0].advertiserId, 'AR999')};
+viewer.loadRecords(JSON.stringify([...rows, other]));
+assert.equal(Number(get('total').textContent), 40);
+assert.doesNotMatch(get('source').textContent, /41/);
+assert.equal(viewer.normalize([rows[0], {...other,firstShown:'2026-02-29'}]).skipped, 1);
+get('week').onclick();
+assert.equal(get('start').value, '2026-11-27');
+assert.equal(get('end').value, '2026-12-03');
+assert.equal(Number(get('total').textContent), 12);
+assert.equal(viewer.reportGroups().length, 1);
+assert.match(get('account').textContent, /2026-11-27.*2026-12-03.*UTC/);
+get('brand').value = other.advertiserId;
+get('brand').onchange();
+assert.equal(Number(get('total').textContent), 1);
+assert.equal(viewer.reportGroups()[0].links[0], other.adUrl);
+assert.doesNotMatch(get('account').textContent, /Notion/);
+get('brand').value = rows[0].advertiserId;
+get('brand').onchange();
+get('start').value = get('end').value = '2026-12-01';
+get('start').onchange();
+assert.equal(Number(get('total').textContent), 12);
+get('format').value = 'Text';
+get('format').onchange();
+assert.equal(viewer.reportGroups().length, 0);
+assert.equal(Number(get('total').textContent), 0);
+get('format').value = 'Video';
+get('format').onchange();
+assert.equal(Number(get('total').textContent), 12);
+get('end').value = '2026-11-30';
+get('end').onchange();
+assert.equal(get('print').disabled, true);
+assert.equal(viewer.reportGroups().length, 0);
+assert.ok(get('range-error').textContent);
+get('clear').onclick();
+assert.equal(get('print').disabled, false);
+assert.equal(Number(get('total').textContent), 19);
+get('week').onclick();
+get('reset').onclick();
+assert.equal(get('start').value + get('end').value, '');
+assert.equal(Number(get('total').textContent), 40);
+console.log('Passed weekly filters, inclusive UTC boundaries, invalid dates, account isolation and reset.');
+
+get('next').onclick();
+printEvents.onbeforeprint();
+assert.equal(get('body').children.length, 17);
+printEvents.onafterprint();
+assert.equal(get('body').children.length, 5);
+const edgeRows=[
+  {...rows[0],firstShown:'2026-12-27T00:00:00Z',lastShown:'2027-01-02T04:00:00Z'},
+  {...rows[1],firstShown:'2026-12-27T00:01:00+01:00',lastShown:'2027-01-02T04:00:00Z'},
+  {...rows[2],firstShown:'2027-01-03T00:45:00+01:00',lastShown:'2027-01-02T23:59:00Z'}
+];
+viewer.loadRecords(JSON.stringify(edgeRows));
+get('week').onclick();
+assert.equal(get('start').value, '2026-12-27');
+assert.equal(get('end').value, '2027-01-02');
+printEvents.onbeforeprint();
+assert.equal(Number(get('total').textContent), 2);
+assert.deepEqual(Array.from(viewer.reportGroups(),g=>g.first),['2027-01-02','2026-12-27']);
+assert.match(get('account').textContent,/2026-12-27.*2027-01-02.*UTC/);
+printEvents.onafterprint();
+console.log('Passed print pagination, time-zone offsets and a week crossing New Year.');
