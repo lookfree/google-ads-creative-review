@@ -1,8 +1,12 @@
 # Google Ads creative review
 
-Which competitor ads first appeared this week? Filter a Google Ads Transparency Center export by first shown date, then open the original ads and print a report for one client at a time.
+**[Open the interactive 40-ad sample](https://lookfree.github.io/google-ads-creative-review/)** · No sign-in or download required.
 
-**[Download the viewer and examples (ZIP)](https://github.com/lookfree/google-ads-creative-review/archive/refs/heads/main.zip)** · [Inspect the 40 sample rows](notion-ads-2026-12-03.csv) · [Try a live advertiser on Apify](https://apify.com/adscope-data/google-ads-transparency-scraper/examples/find-competitor-google-ads-by-first-shown-date-and-format)
+All 40 Notion ads in this historical sample were last seen on December 3, 2026. Only 12 first appeared during the seven days ending on that date. Compare the two weeks, filter by format and open the original Google ads. Download the filtered CSV to record each opening, offer and call to action.
+
+The demo runs entirely in your browser. Use the offline viewer below to review your own export or print a report for each client. The optional [live Apify example](https://apify.com/adscope-data/google-ads-transparency-scraper/examples/find-competitor-google-ads-by-first-shown-date-and-format) runs a paid Actor from AdScope Data and can use your Apify allowance.
+
+[Download the offline viewer and examples (ZIP)](https://github.com/lookfree/google-ads-creative-review/archive/refs/heads/main.zip) · [Inspect the 40 sample rows](notion-ads-2026-12-03.csv)
 
 ## Try it offline
 
