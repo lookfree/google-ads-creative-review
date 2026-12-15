@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Which Google ads were new this week? · AdScope Data</title>
+<meta name="description" content="Explore 40 historical Notion ads from Google's Ads Transparency Center. Filter by first shown date, check source links and export a creative review worksheet.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172d2d;--teal:#006750;--line:#d4ddd7;--light:#f6f8f5;--muted:#506463}
+body{margin:0;background:var(--light);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main,nav{width:min(1090px,92%);margin:auto}
+nav,.row,.tabs,.right,.item,.group{display:flex;align-items:center;gap:12px}nav,.row,.item,.group{justify-content:space-between;flex-wrap:wrap}
+nav{padding:19px 0;border-bottom:1px solid var(--line);font-size:14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:710;letter-spacing:-.4px;font-size:18px}
+.brand svg{width:28px;height:28px}
+a{color:var(--teal);text-underline-offset:3px}
+button,select,.cta{font:inherit;font-weight:580;border-radius:7px;border:1px solid #c8d4d0;background:white;color:var(--ink);padding:9px 13px;cursor:pointer;font-size:14px}
+button:hover,select:hover{border-color:var(--teal)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #c65419;outline-offset:3px}
+.intro{margin:36px 0 24px}
+.eyebrow{color:var(--teal);font-size:12px;letter-spacing:1.15px;font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(30px,4.5vw,49px);letter-spacing:-.045em;line-height:1.07;margin:10px 0 13px;font-weight:695}
+p{margin:0;color:var(--muted)}
+.filters{margin-bottom:16px}
+.tabs{gap:4px;padding:4px;border-radius:10px;background:#e3eae5;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid transparent;padding:8px 14px;color:#395351}
+.tabs button[aria-pressed=true]{background:white;color:var(--teal);border-color:#d8e1db;box-shadow:0 1px 3px #20353412}
+label{font-size:14px;color:var(--muted)}
+select{margin-left:6px}
+.dashboard{display:grid;grid-template-columns:1.13fr 1fr;gap:16px}
+section,aside{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+p.small,.hint,footer{font-size:13px;color:var(--muted)}
+h2{font-size:21px;letter-spacing:-.55px;line-height:1.2;margin:0 0 7px}
+.metric{display:flex;align-items:baseline;gap:8px;margin:7px 0 4px}
+.metric strong{font-weight:640;letter-spacing:-3px;font-size:65px;line-height:1.07}
+.metric span{font-size:19px;color:#627574;letter-spacing:-.35px}
+#tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:22px 0 13px}
+.tile{display:grid;place-items:center;background:#edf1ee;color:#81928e;aspect-ratio:1;border-radius:5px}
+.tile.picked:hover{background:#153b3a;outline:2px solid #abccbe}.reviewTip{padding:12px 14px;border-radius:9px;background:#f2f6f2;font-size:14px;color:#284d44}.tile svg{width:46%;max-width:22px}
+.tile.picked{background:var(--teal);color:white}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{width:10px;height:10px;border-radius:2px;background:var(--teal)}
+.key span+span i{background:#e6ece8}
+#caption{font-size:16px;color:#233c39;min-height:48px}
+#mix{margin-top:20px;border-top:1px solid var(--line);padding-top:15px;font-weight:620}
+.list{display:flex;flex-direction:column}
+#groups{max-height:312px;overflow:auto;padding:0 6px 6px 0;margin:14px -6px 13px 0;flex:1}
+.group{border-top:1px solid #e2e8e4;gap:6px;font-size:14px;padding:13px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px}
+.chips a{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;padding:7px 10px;min-width:53px;font-size:13px;border:1px solid #cfe3d9;border-radius:6px;background:#f1f8f4;font-variant-numeric:tabular-nums}
+.chips a:hover{color:white;background:var(--teal)}
+#export{align-self:stretch;margin-top:10px;border:1px solid var(--teal);color:var(--teal)}
+#export:disabled{opacity:.4;cursor:default}
+aside{margin-top:16px;background:#112f30;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;border:0}
+aside p{color:#c6dcd6;max-width:635px;font-size:14px}
+.cta{background:#bcf4c9;color:#0d4434;border:0;text-decoration:none;white-space:nowrap;display:inline-block;padding:12px 16px}
+.cta:hover{background:#e4ffe7}
+footer{padding:20px 0 32px}footer p+ p{margin-top:8px}
+@media(max-width:800px){.dashboard{grid-template-columns:1fr}section,aside{padding:18px}aside{align-items:start;flex-direction:column}.intro{margin:24px 0 18px}#caption{min-height:0}.tabs button{padding:7px 9px;font-size:13px}#tiles{gap:4px}.metric strong{font-size:50px}nav{padding:13px 0}.brand{font-size:16px}}
+@media(max-width:400px){.tabs{width:100%;justify-content:space-between;gap:0}.tabs button{padding:7px 6px;font-size:12px}section{padding:14px}.tile{border-radius:3px}}
+</style>
+</head>
+<body>
+<nav><span class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#006750"/><path d="M7 20l6-13h2l6 13M10 15h8" stroke="#c2faca" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>AdScope Data</span><a href="https://github.com/lookfree/google-ads-creative-review">Source &amp; offline viewer ↗</a></nav>
+<main>
+<div class="intro">
+<div class="eyebrow">Notion Labs, Inc · Sample · Dec 3, 2026</div>
+<h1>Which Google ads were new this week?</h1>
+<p>All 40 ads were last seen on December 3. Compare their first shown dates to find the new creatives.</p>
+</div>
+<div class="row filters">
+<div class="tabs" role="group" aria-label="First shown date in 2026, UTC">
+<button data-range="latest" aria-pressed="true">Nov 27 – Dec 3</button>
+<button data-range="prior" aria-pressed="false">Nov 20 – 26</button>
+<button data-range="any" aria-pressed="false">All dates</button>
+</div>
+<label>Format <select id="format"><option value="">All formats</option><option value="VIDEO">Video</option><option value="TEXT">Text</option><option value="IMAGE">Image</option></select></label>
+</div>
+<div class="dashboard">
+<section aria-live="polite">
+<div class="eyebrow" id="window">First shown · Nov 27 – Dec 3, UTC</div>
+<div class="metric"><strong id="number">12</strong><span>of 40 ads</span></div>
+<p id="caption">All 12 were videos first shown on December 1.</p>
+<div id="tiles" role="group" aria-label="All 40 ads. Highlighted ads link to Google."></div>
+<div class="key"><span><i></i>Matching ads ↗</span><span><i></i>Rest of sample</span></div>
+<div id="mix"></div>
+</section>
+<section class="list">
+<h2>Inspect the original ads</h2>
+<p class="small">Each link opens a creative in Google’s Ads Transparency Center. Compare the opening, offer and call to action.</p>
+<div id="groups"></div>
+<p class="reviewTip" id="tip">In the worksheet, note what each ad promises and how it asks the viewer to respond.</p>
+<button id="export">Download review sheet (CSV) ↓</button>
+</section></div>
+<aside>
+<div><h2>Review your own competitor</h2>
+<p>Replace the advertiser in AdScope Data’s Apify example. It requests up to 40 ads and has a $0.10 event cap. Sign in to run it. A run can incur usage charges.</p></div>
+<a class="cta" href="https://apify.com/adscope-data/google-ads-transparency-scraper/examples/find-competitor-google-ads-by-first-shown-date-and-format" target="_blank" rel="noopener noreferrer">Open the Apify example ↗</a>
+</aside>
+<footer><p>Data from the Google Ads Transparency Center. First and last shown dates are observations in UTC. They do not establish continuous delivery, spend or performance. Some historical links may expire.</p>
+<p>This page uses only the 40 bundled records. No signup, tracking scripts or live requests to Apify. For your own exports, use the <a href="https://github.com/lookfree/google-ads-creative-review/archive/refs/heads/main.zip">offline viewer (ZIP)</a>.</p></footer>
+</main>
+<script id="sample" type="application/json">[{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR06688968228405772289","format":"VIDEO","firstShown":"2026-12-01T08:05:20Z","lastShown":"2026-12-03T10:03:15Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR06688968228405772289"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR03631587031374626817","format":"VIDEO","firstShown":"2026-12-01T08:04:33Z","lastShown":"2026-12-03T09:25:28Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR03631587031374626817"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR11032434982306971649","format":"VIDEO","firstShown":"2026-12-01T08:01:23Z","lastShown":"2026-12-03T10:13:53Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR11032434982306971649"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR10229360485472403457","format":"VIDEO","firstShown":"2026-12-01T08:01:20Z","lastShown":"2026-12-03T09:24:11Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR10229360485472403457"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR04350192646916931585","format":"VIDEO","firstShown":"2026-12-01T08:01:08Z","lastShown":"2026-12-03T09:23:28Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR04350192646916931585"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR17794851506571182081","format":"VIDEO","firstShown":"2026-12-01T08:01:04Z","lastShown":"2026-12-03T10:11:25Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR17794851506571182081"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR13015399804954476545","format":"VIDEO","firstShown":"2026-12-01T08:01:03Z","lastShown":"2026-12-03T10:13:02Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR13015399804954476545"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR13322233917848158209","format":"VIDEO","firstShown":"2026-12-01T08:00:56Z","lastShown":"2026-12-03T09:25:17Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR13322233917848158209"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR07043063749107777537","format":"VIDEO","firstShown":"2026-12-01T08:00:50Z","lastShown":"2026-12-03T09:24:35Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR07043063749107777537"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR16965626225181589505","format":"VIDEO","firstShown":"2026-12-01T08:00:49Z","lastShown":"2026-12-03T10:10:56Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR16965626225181589505"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR14649650116806311937","format":"VIDEO","firstShown":"2026-12-01T08:00:48Z","lastShown":"2026-12-03T11:04:09Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR14649650116806311937"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR00490326291283705857","format":"VIDEO","firstShown":"2026-12-01T08:00:45Z","lastShown":"2026-12-03T09:24:13Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR00490326291283705857"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR07242173210270105601","format":"TEXT","firstShown":"2026-11-24T22:58:28Z","lastShown":"2026-12-03T06:23:58Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR07242173210270105601"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR15481105894971801601","format":"TEXT","firstShown":"2026-11-18T08:18:51Z","lastShown":"2026-12-03T06:13:13Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR15481105894971801601"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR15814526199025106945","format":"TEXT","firstShown":"2026-11-11T08:47:30Z","lastShown":"2026-12-03T09:04:16Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR15814526199025106945"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR00935715774268440577","format":"TEXT","firstShown":"2026-09-30T23:28:46Z","lastShown":"2026-12-03T09:27:24Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR00935715774268440577"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR10882062233039273985","format":"IMAGE","firstShown":"2026-09-05T01:14:00Z","lastShown":"2026-12-03T10:22:51Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR10882062233039273985"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR09855820513950040065","format":"TEXT","firstShown":"2026-08-27T23:55:20Z","lastShown":"2026-12-03T07:35:48Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR09855820513950040065"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR06490496621426507777","format":"TEXT","firstShown":"2026-08-27T00:26:52Z","lastShown":"2026-12-03T06:01:29Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR06490496621426507777"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR07366089029713920001","format":"IMAGE","firstShown":"2026-08-26T20:05:34Z","lastShown":"2026-12-03T09:15:33Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR07366089029713920001"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR08251917719457234945","format":"IMAGE","firstShown":"2026-08-26T19:58:14Z","lastShown":"2026-12-03T10:59:55Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR08251917719457234945"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR06543074339753820161","format":"IMAGE","firstShown":"2026-08-26T19:54:16Z","lastShown":"2026-12-03T09:59:03Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR06543074339753820161"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR13295737646123843585","format":"IMAGE","firstShown":"2026-08-26T00:20:20Z","lastShown":"2026-12-03T08:56:59Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR13295737646123843585"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR01240173739455283201","format":"TEXT","firstShown":"2026-08-25T22:00:27Z","lastShown":"2026-12-03T08:18:40Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR01240173739455283201"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR11076029003440586753","format":"VIDEO","firstShown":"2026-08-11T05:32:18Z","lastShown":"2026-12-03T06:11:26Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR11076029003440586753"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR14023063213508132865","format":"IMAGE","firstShown":"2026-08-05T11:46:50Z","lastShown":"2026-12-03T09:50:58Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR14023063213508132865"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR14850298928607264769","format":"IMAGE","firstShown":"2026-07-16T23:59:20Z","lastShown":"2026-12-03T08:10:50Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR14850298928607264769"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR09358097610377789441","format":"IMAGE","firstShown":"2026-07-15T16:27:05Z","lastShown":"2026-12-03T10:06:24Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR09358097610377789441"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR10785934680201887745","format":"TEXT","firstShown":"2026-07-15T07:46:55Z","lastShown":"2026-12-03T09:05:58Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR10785934680201887745"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR03232863467572559873","format":"TEXT","firstShown":"2026-07-14T14:56:25Z","lastShown":"2026-12-03T08:12:43Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR03232863467572559873"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR09941256587517624321","format":"TEXT","firstShown":"2026-07-14T14:17:11Z","lastShown":"2026-12-03T07:04:19Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR09941256587517624321"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR13193897855502254081","format":"TEXT","firstShown":"2026-07-14T14:14:21Z","lastShown":"2026-12-03T10:26:57Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR13193897855502254081"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR09968471699328335873","format":"IMAGE","firstShown":"2026-07-14T07:00:00Z","lastShown":"2026-12-03T09:07:13Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR09968471699328335873"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR09491142503068336129","format":"IMAGE","firstShown":"2026-07-14T04:06:53Z","lastShown":"2026-12-03T08:56:50Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR09491142503068336129"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR07015804828630646785","format":"VIDEO","firstShown":"2026-06-18T07:06:28Z","lastShown":"2026-12-03T09:00:08Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR07015804828630646785"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR10136236420444979201","format":"VIDEO","firstShown":"2026-06-18T07:06:03Z","lastShown":"2026-12-03T10:10:34Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR10136236420444979201"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR12447145979239464961","format":"VIDEO","firstShown":"2026-06-18T06:58:46Z","lastShown":"2026-12-03T09:04:33Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR12447145979239464961"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR10927889190490210305","format":"VIDEO","firstShown":"2026-06-18T06:48:17Z","lastShown":"2026-12-03T06:27:27Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR10927889190490210305"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR01449074214224003073","format":"VIDEO","firstShown":"2026-06-18T06:45:51Z","lastShown":"2026-12-03T07:35:55Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR01449074214224003073"},{"advertiserName":"Notion Labs, Inc","advertiserId":"AR13309761427309854721","creativeId":"CR00652332904365424641","format":"VIDEO","firstShown":"2026-06-18T06:45:33Z","lastShown":"2026-12-03T07:26:45Z","adUrl":"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR00652332904365424641"}]</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const ads=JSON.parse(el('sample').textContent).sort((a,b)=>b.firstShown.localeCompare(a.firstShown));
+const names={VIDEO:'Video',TEXT:'Text',IMAGE:'Image'};
+const icons={VIDEO:'<path fill="currentColor" d="M6 3v14l11-7z"/>',TEXT:'<path d="M3 5h14M3 10h14M3 15h9" stroke="currentColor" stroke-width="2"/>',IMAGE:'<path d="M2 3h16v14H2zM3 14l5-5 4 4 3-3 3 4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="13" cy="7" r="1.6" fill="currentColor"/>'};
+const ranges={latest:['2026-11-27','2026-12-03'],prior:['2026-11-20','2026-11-26'],any:['','9999']};
+const day=a=>a.firstShown.slice(0,10);
+const dateText=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'UTC'});
+let range='latest', picked=[];
+const put=(root,tag,txt,cls)=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls||'';root.append(n);return n};
+function render(){
+ const [lo,hi]=ranges[range], f=el('format').value;
+ const dates=ads.filter(a=>day(a)>=lo&&day(a)<=hi);
+ picked=dates.filter(a=>!f||a.format===f);
+ const n=picked.length;
+ for(const b of document.querySelectorAll('[data-range]')){
+  const on=b.dataset.range===range;b.setAttribute('aria-pressed',String(on));
+  if(on)el('window').textContent='First shown · '+b.textContent+' UTC';
+ }
+ el('number').textContent=n;
+ const counts=Object.keys(names).map(k=>picked.filter(a=>a.format===k).length);
+ el('mix').textContent=counts.map((c,i)=>c+' '+['video','text','image'][i]).join('   ·   ');
+ el('tiles').replaceChildren();el('groups').replaceChildren();el('groups').scrollTop=0;
+ const groups=new Map();
+ for(const ad of ads){
+  const on=picked.includes(ad);
+  const tile=put(el('tiles'),on?'a':'span','',on?'tile picked':'tile');
+  tile.innerHTML='<svg viewBox="0 0 20 20">'+icons[ad.format]+'</svg>';
+  tile.title=names[ad.format]+' · '+dateText(day(ad));
+  if(!on)continue;
+  tile.href=ad.adUrl;tile.target='_blank';tile.rel='noopener noreferrer';
+  tile.setAttribute('aria-label','View ad '+(ads.indexOf(ad)+1)+' on Google, '+tile.title);
+  const key=day(ad)+' '+ad.format;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(ad);
+ }
+ el('caption').textContent=!n?'No matches in this sample. Try All dates or All formats.':
+ groups.size===1?(n===1?'One '+names[picked[0].format].toLowerCase()+' ad':n+' '+names[picked[0].format].toLowerCase()+' ads')+' first shown on '+dateText(day(picked[0]))+'.':
+ n+' ads across '+groups.size+' groups by first shown date and format.';
+ if(!n)put(el('groups'),'p','Try another filter to see original links.');
+ for(const rows of groups.values()){
+  const line=put(el('groups'),'div','','group');
+  put(line,'strong',dateText(day(rows[0]))+' · '+names[rows[0].format]);
+  put(line,'span',rows.length+(rows.length===1?' ad':' ads'),'hint');
+  const chips=put(el('groups'),'div','','chips');
+  rows.forEach((ad,i)=>{
+   const link=put(chips,'a',String(i+1).padStart(2,'0')+' ↗');
+   link.href=ad.adUrl;link.target='_blank';link.rel='noopener noreferrer';
+   link.setAttribute('aria-label','Open '+names[ad.format]+' '+(i+1)+' first shown '+day(ad));
+  });
+ }
+ el('tip').hidden=!n;
+ el('tip').textContent= n && counts[0]===n?
+  'Watch the first five seconds. What changes between videos, the opening shot, the offer or both? Record each difference in the sheet.':
+  'Use the worksheet to record the opening, offer and call to action for each ad. Look for repeated claims across formats.';
+ el('export').disabled=!n;
+ el('export').textContent=n?'Download '+n+'-ad review sheet (CSV) ↓':'No ads selected';
+}
+function worksheet(){
+ const fields=['advertiserName','advertiserId','creativeId','format','firstShown','lastShown','adUrl','opening','offer','callToAction','reviewNotes'];
+ const quote=x=>'"'+String(x||'').replace(/"/g,'""')+'"';
+ return [fields.join(','),...picked.map(ad=>fields.map(k=>quote(ad[k])).join(','))].join('\r\n')+'\r\n';
+}
+el('export').onclick=()=>{
+ if(!picked.length)return;
+ const href=URL.createObjectURL(new Blob([worksheet()],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=href;a.download='notion-creative-review-'+range+'-'+(el('format').value||'all')+'.csv';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
+};
+for(const b of document.querySelectorAll('[data-range]'))b.onclick=()=>{range=b.dataset.range;render()};
+el('format').onchange=render;render();
+</script>
+</body></html>
