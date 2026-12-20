@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Which Google ads were new this week? · AdScope Data</title>
-<meta name="description" content="Explore 40 historical Notion ads from Google's Ads Transparency Center. Filter by first shown date, check source links and export a creative review worksheet.">
+<title>From 40 Google ads to 12 videos to review · AdScope Data</title>
+<meta name="description" content="Use first shown dates to narrow 40 historical Notion ads to 12 videos. Compare the originals and download a free review sheet.">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#172d2d;--teal:#006750;--line:#d4ddd7;--light:#f6f8f5;--muted:#506463}
@@ -20,18 +20,21 @@ a{color:var(--teal);text-underline-offset:3px}
 button,select,.cta{font:inherit;font-weight:580;border-radius:7px;border:1px solid #c8d4d0;background:white;color:var(--ink);padding:9px 13px;cursor:pointer;font-size:14px}
 button:hover,select:hover{border-color:var(--teal)}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #c65419;outline-offset:3px}
-.intro{margin:36px 0 24px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,32%);align-items:center;gap:30px;margin:30px 0}
 .eyebrow{color:var(--teal);font-size:12px;letter-spacing:1.15px;font-weight:700;text-transform:uppercase}
-h1{font-size:clamp(30px,4.5vw,49px);letter-spacing:-.045em;line-height:1.07;margin:10px 0 13px;font-weight:695}
+h1{font-size:clamp(29px,3.75vw,45px);letter-spacing:-.045em;line-height:1.1;margin:10px 0 13px;font-weight:695}
+h1 span{color:var(--teal);white-space:nowrap}
+.case p{max-width:64ch;font-size:16px;text-wrap:pretty}
+.case strong{color:var(--ink)}
 p{margin:0;color:var(--muted)}
-.filters{margin-bottom:16px}
+.filters{margin-bottom:16px;scroll-margin-top:18px}
 .tabs{gap:4px;padding:4px;border-radius:10px;background:#e3eae5;flex-wrap:wrap}
 .tabs button{background:none;border:1px solid transparent;padding:8px 14px;color:#395351}
 .tabs button[aria-pressed=true]{background:white;color:var(--teal);border-color:#d8e1db;box-shadow:0 1px 3px #20353412}
 label{font-size:14px;color:var(--muted)}
 select{margin-left:6px}
 .dashboard{display:grid;grid-template-columns:1.13fr 1fr;gap:16px}
-section,aside{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
 p.small,.hint,footer{font-size:13px;color:var(--muted)}
 h2{font-size:21px;letter-spacing:-.55px;line-height:1.2;margin:0 0 7px}
 .metric{display:flex;align-items:baseline;gap:8px;margin:7px 0 4px}
@@ -55,12 +58,16 @@ h2{font-size:21px;letter-spacing:-.55px;line-height:1.2;margin:0 0 7px}
 .chips a:hover{color:white;background:var(--teal)}
 #export{align-self:stretch;margin-top:10px;border:1px solid var(--teal);color:var(--teal)}
 #export:disabled{opacity:.4;cursor:default}
-aside{margin-top:16px;background:#112f30;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;border:0}
-aside p{color:#c6dcd6;max-width:635px;font-size:14px}
-.cta{background:#bcf4c9;color:#0d4434;border:0;text-decoration:none;white-space:nowrap;display:inline-block;padding:12px 16px}
-.cta:hover{background:#e4ffe7}
+.actions{display:grid;gap:9px}
+.cta{display:block;text-align:center;text-decoration:none;color:var(--teal);border-color:var(--teal);padding:11px 8px;line-height:1.4}
+.cta:hover{background:#e7f4ee}
+.cta.live{border-color:#112f30;background:#112f30;color:white}
+.cta.live:hover{background:#006750;border-color:#006750}
+.actions p{font-size:13px;text-align:center;text-wrap:balance}
+.reviewTip a{font-weight:650;white-space:nowrap}
 footer{padding:20px 0 32px}footer p+ p{margin-top:8px}
-@media(max-width:800px){.dashboard{grid-template-columns:1fr}section,aside{padding:18px}aside{align-items:start;flex-direction:column}.intro{margin:24px 0 18px}#caption{min-height:0}.tabs button{padding:7px 9px;font-size:13px}#tiles{gap:4px}.metric strong{font-size:50px}nav{padding:13px 0}.brand{font-size:16px}}
+@media(max-width:800px){.dashboard{grid-template-columns:1fr}section{padding:18px}.intro{grid-template-columns:1fr;gap:16px;margin:22px 0}.actions{grid-template-columns:1fr 1fr}.actions p{grid-column:1/-1}.cta{display:flex;align-items:center;justify-content:center}.case p{font-size:15px}#caption{min-height:0}.tabs button{padding:7px 9px;font-size:13px}#tiles{gap:4px}.metric strong{font-size:50px}nav{padding:13px 0}.brand{font-size:16px}}
+@media(max-width:480px){.eyebrow{font-size:11px;letter-spacing:.8px}.intro{gap:14px}.cta{font-size:13px;padding:10px 5px;min-height:44px}.actions{gap:7px}nav{font-size:12px}.brand{font-size:15px;gap:6px}.brand svg{width:24px;height:24px}}
 @media(max-width:400px){.tabs{width:100%;justify-content:space-between;gap:0}.tabs button{padding:7px 6px;font-size:12px}section{padding:14px}.tile{border-radius:3px}}
 </style>
 </head>
@@ -68,11 +75,18 @@ footer{padding:20px 0 32px}footer p+ p{margin-top:8px}
 <nav><span class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#006750"/><path d="M7 20l6-13h2l6 13M10 15h8" stroke="#c2faca" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>AdScope Data</span><a href="https://github.com/lookfree/google-ads-creative-review">Source &amp; offline viewer ↗</a></nav>
 <main>
 <div class="intro">
-<div class="eyebrow">Notion Labs, Inc · Sample · Dec 3, 2026</div>
-<h1>Which Google ads were new this week?</h1>
-<p>All 40 ads were last seen on December 3. Compare their first shown dates to find the new creatives.</p>
+<div class="case">
+<div class="eyebrow">Notion Labs · Nov 27 – Dec 3, 2026 · UTC</div>
+<h1>40 Google ads <span>→ 12 to review</span></h1>
+<p>All 40 ads were last seen on Dec 3. Only <strong>12 videos</strong> first appeared that week. Filtering by first shown date sets aside 28 older ads, including 7 videos.</p>
 </div>
-<div class="row filters">
+<div class="actions">
+<a class="cta" href="#review" id="explore">Free sample · No login ↓</a>
+<a class="cta live" href="https://apify.com/adscope-data/google-ads-transparency-scraper/examples/find-competitor-google-ads-by-first-shown-date-and-format" target="_blank" rel="noopener noreferrer" aria-describedby="billing">Try on Apify ↗</a>
+<p id="billing">Sign in to check up to 40 ads for one advertiser. Usage fees apply · <strong>$0.10 event cap</strong></p>
+</div>
+</div>
+<div class="row filters" id="review">
 <div class="tabs" role="group" aria-label="First shown date in 2026, UTC">
 <button data-range="latest" aria-pressed="true">Nov 27 – Dec 3</button>
 <button data-range="prior" aria-pressed="false">Nov 20 – 26</button>
@@ -91,16 +105,11 @@ footer{padding:20px 0 32px}footer p+ p{margin-top:8px}
 </section>
 <section class="list">
 <h2>Inspect the original ads</h2>
-<p class="small">Each link opens a creative in Google’s Ads Transparency Center. Compare the opening, offer and call to action.</p>
+<p class="small">Each numbered link opens an ad in Google’s Ads Transparency Center.</p>
 <div id="groups"></div>
 <p class="reviewTip" id="tip">In the worksheet, note what each ad promises and how it asks the viewer to respond.</p>
 <button id="export">Download review sheet (CSV) ↓</button>
 </section></div>
-<aside>
-<div><h2>Review your own competitor</h2>
-<p>Replace the advertiser in AdScope Data’s Apify example. It requests up to 40 ads and has a $0.10 event cap. Sign in to run it. A run can incur usage charges.</p></div>
-<a class="cta" href="https://apify.com/adscope-data/google-ads-transparency-scraper/examples/find-competitor-google-ads-by-first-shown-date-and-format" target="_blank" rel="noopener noreferrer">Open the Apify example ↗</a>
-</aside>
 <footer><p>Data from the Google Ads Transparency Center. First and last shown dates are observations in UTC. They do not establish continuous delivery, spend or performance. Some historical links may expire.</p>
 <p>This page uses only the 40 bundled records. No signup, tracking scripts or live requests to Apify. For your own exports, use the <a href="https://github.com/lookfree/google-ads-creative-review/archive/refs/heads/main.zip">offline viewer (ZIP)</a>.</p></footer>
 </main>
@@ -161,6 +170,18 @@ function render(){
  el('tip').textContent= n && counts[0]===n?
   'Watch the first five seconds. What changes between videos, the opening shot, the offer or both? Record each difference in the sheet.':
   'Use the worksheet to record the opening, offer and call to action for each ad. Look for repeated claims across formats.';
+ if(range==='latest' && n===12 && counts[0]===n){
+  const tip=el('tip');
+  const videoLink=(index,label)=>{
+   const a=put(tip,'a',label+' ↗');
+   a.href=picked[index].adUrl;a.target='_blank';a.rel='noopener noreferrer';
+  };
+  tip.textContent='Compare ';
+  videoLink(n-1,'the earliest video');
+  tip.append(' and ');
+  videoLink(0,'the latest');
+  tip.append('. Google first saw them 4 min 35 sec apart. Did the offer change, or just the opening shot?');
+ }
  el('export').disabled=!n;
  el('export').textContent=n?'Download '+n+'-ad review sheet (CSV) ↓':'No ads selected';
 }
@@ -177,5 +198,6 @@ el('export').onclick=()=>{
 };
 for(const b of document.querySelectorAll('[data-range]'))b.onclick=()=>{range=b.dataset.range;render()};
 el('format').onchange=render;render();
+el('explore').onclick=()=>{range='latest';el('format').value='';render()};
 </script>
 </body></html>
